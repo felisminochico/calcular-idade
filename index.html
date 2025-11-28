@@ -3,27 +3,40 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="estilos/geral.css" media="all" type="text/css">
+    <link rel="stylesheet" href="estilos/min-width-1200px.css" media="screen and (min-width: 1200.1px)" type="text/css">
+    <link rel="stylesheet" href="estilos/max-width-1200px.css" media="screen and (min-width: 968.1px) and (max-width: 1200px)" type="text/css">
+    <link rel="stylesheet" href="estilos/max-width-968px.css" media="screen and (min-width: 700.1px) and (max-width: 968px)" type="text/css">
+    <link rel="stylesheet" href="estilos/max-width-700px.css" media="screen and (min-width: 500.1px) and (max-width: 700px)" type="text/css">
+    <link rel="stylesheet" href="estilos/max-width-500px.css" media="screen and (max-width: 500px)" type="text/css">
     <title>Calcular Idade</title>
 </head>
 <body>
     <header>
         <h1>Cálculo Inteligente de Idade</h1>
-        <p>Calcule a idade de qualquer pessoa</p>
     </header>
 
     <main>
         <section id="dados-usuario">
             <fieldset>
                 <legend>Dados do usuário</legend>
-                <p><label for="nome">Nome</label> <input type="text" id="nome" placeholder="mínimo 3 caracteres"></p>
-                <p><label for="dia-nasc">Dia de Nascimento</label> <input type="number" id="dia-nasc" placeholder="dia real de um mês"></p>
-                <p><label for="mes-nasc">Mês de Nascimento</label> <input type="number" id="mes-nasc" placeholder="1-12"></p>
-                <p><label for="ano-nasc">Ano de Nascimento</label> <input type="number" id="ano-nasc" placeholder="1900-2025"></p>
+                <p><label for="nome">Nome</label> <input type="text" id="nome" placeholder="Felismino Chico"></p>
+                <p><label for="dia-nasc">Dia de Nascimento</label> <select name="dia-nasc" id="dia-nasc">
+                    <option>Não disponível</option>
+                </select></p>
+                <p><label for="mes-nasc">Mês de Nascimento</label> <select name="mes-nasc" id="mes-nasc">
+                    <option>Não disponível</option>
+                </select></p>
+                <p><label for="ano-nasc">Ano de Nascimento</label> <select name="ano-nasc" id="ano-nasc">
+                    <option>Não disponível</option>
+                </select></p>
             </fieldset>
+
+            <button>Calcular</button>
         </section>
 
         <section id="resultado-usuario">
-            <p>A idade do usuário aparecerá aqui...</p>
+            <p><strong>Resultado:</strong> As informações do usuário aparecerão aqui...</p>
         </section>
     </main>
 

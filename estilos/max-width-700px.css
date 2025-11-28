@@ -1,0 +1,27 @@
+@charset "UTf-8";
+
+header > h1{
+    font-size: 1.65em;
+}
+
+main > #dados-usuario > fieldset{
+    width: 400px;
+}
+
+main > #dados-usuario > fieldset > legend{
+    font-size: 1.1em;
+}
+
+main > #dados-usuario > button{
+    font-size: 1em;
+    width: 400px;
+}
+
+main > #dados-usuario > fieldset > p > input, main > #dados-usuario > fieldset > p > select{
+    width: 260px;
+}
+
+main > #resultado-usuario{
+    margin: auto;
+    width: 400px;
+}

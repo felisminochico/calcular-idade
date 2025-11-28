@@ -1,0 +1,21 @@
+@charset "UTF-8";
+
+header > h1{
+    font-size: 1.5em;
+    text-align: center;
+}
+
+main > #dados-usuario > fieldset{
+    min-width: 260px;
+    width: 65%;
+}
+
+main > #dados-usuario > button{
+    font-size: 1em;
+    min-width: 260px;
+    width: 65%;
+}
+
+header, main, footer{
+    min-width: 290px;
+}
