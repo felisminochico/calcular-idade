@@ -4,6 +4,7 @@ const selectMesNasc = window.document.getElementById("mes-nasc");
 const selectAnoNasc = window.document.getElementById("ano-nasc");
 const botaoCalcular = window.document.querySelector("section button");
 const anoAtualRodape = window.document.getElementById("ano-atual");
+const respostaSistema = window.document.querySelector("#resultado-usuario span");
 let diaAtual = Number(new Date().toLocaleString("pt-ao", {day: "numeric"}));
 let mesAtual = Number(new Date().toLocaleString("pt-ao", {month: "numeric"}));
 let anoAtual = Number(new Date().toLocaleString("pt-ao", {year: "numeric"}));
@@ -12,43 +13,45 @@ const vetorMeses = [undefined, "Janeiro", "Fevereiro", "Março", "Abril", "Maio"
 //Configuração do ano atual do Rodapé
 anoAtualRodape.innerHTML = anoAtual;
 
-//Configuração do dia atual, mês atual e o ano atual nas caixas de entradas de dados do usuário
-if(((mesAtual === 1 || mesAtual === 3) || (mesAtual === 5 || mesAtual === 7)) || ((mesAtual === 8 || mesAtual === 10) || (mesAtual === 12))){
-    selectDiaNasc.removeChild(selectDiaNasc[0])
-    for(let c = 1; c <= 31; c++){
-        const option = window.document.createElement("option");
-        option.value = c;
-        option.innerText = c;
-        selectDiaNasc.appendChild(option);
-    }   
-}else if((mesAtual === 4 || mesAtual === 6) || (mesAtual === 9 || mesAtual === 11)){
-    selectDiaNasc[0].innerHTML = "Outros meses";
-    for(let c = 1; c <= 30; c++){
-        const option = window.document.createElement("option");
-        option.innerText = c;
-        option.value = c;
-        selectDiaNasc.appendChild(option);
-    }
-}else if(mesAtual === 2 && anoAtual % 4 == 0){
-    selectDiaNasc[0].innerHTML = "Fevereiro - Ano Bissexto";
-    for(let c = 1; c <= 29; c++){
-        const option = window.document.createElement("option");
-        option.value = c;
-        option.innerText = c;
-        selectDiaNasc.appendChild(option);
-    }
-}else if(mesAtual === 2 && anoAtual % 4 !== 0){
-    selectDiaNasc[0].innerHTML = "Fevereiro - Ano Normal";
-    for(let c = 1; c <= 28; c++){
-        const option = window.document.createElement("option");
-        option.value = c;
-        option.innerText = c;
-        selectDiaNasc.appendChild(option);
+// //Configuração do dia atual, mês atual e o ano atual nas caixas de entradas de dados do usuário
+selectDiaNasc.innerHTML  = "";
+const verificacaoGeral = function(dia, mes, ano){
+    selectDiaNasc.innerHTML = "";
+    if(((mes === 1 || mes === 3) || (mes === 5 || mes === 7)) || ((mes === 8 || mes === 10) || (mes === 12))){
+        for(let c = 1; c <= 31; c++){
+            const option = window.document.createElement("option");
+            option.value = c;
+            option.innerText = c;
+            selectDiaNasc.appendChild(option);
+        }
+    }else if((mes === 4 || mes === 6) || (mes === 9 || mes === 11)){
+        for(let c = 1; c <= 30; c++){
+            const option = window.document.createElement("option");
+            option.innerText = c;
+            option.value = c;
+            selectDiaNasc.appendChild(option);
+        }
+    }else if(mes === 2 && ano % 4 == 0){
+        for(let c = 1; c <= 29; c++){
+            const option = window.document.createElement("option");
+            option.value = c;
+            option.innerText = c;
+            selectDiaNasc.appendChild(option);
+        }
+    }else if(mes === 2 && ano % 4 !== 0){
+        for(let c = 1; c <= 28; c++){
+            const option = window.document.createElement("option");
+            option.value = c;
+            option.innerText = c;
+            selectDiaNasc.appendChild(option);
+        }
     }
 }
+verificacaoGeral(diaAtual, mesAtual, anoAtual);
+selectDiaNasc.value = diaAtual;
 
 selectAnoNasc.removeChild(selectAnoNasc[0])
-for(let c = anoAtual; c >= 1925; c--){
+for(let c = anoAtual; c >= (anoAtual - 100); c--){
     const option = window.document.createElement("option");
     option.value = c;
     option.innerText = c;
@@ -62,25 +65,42 @@ for(let c = 1; c < vetorMeses.length; c++){
     option.innerText = vetorMeses[c];
     selectMesNasc.appendChild(option);
 }
+selectMesNasc.value = mesAtual;
 
+//Evento de mudança de mês e ano do usuário
 selectMesNasc.addEventListener("change", function(){
-    
+    verificacaoGeral(Number(selectDiaNasc.value), Number(selectMesNasc.value), Number(selectAnoNasc.value));
+});
+
+selectAnoNasc.addEventListener("change", function(){
+    verificacaoGeral(Number(selectDiaNasc.value), Number(selectMesNasc.value), Number(selectAnoNasc.value));
 })
 
 //Configuração de validação das caixas de entrada de dados do usuário
 botaoCalcular.addEventListener("click", function(){
-    console.log("Dia escolhido: ", selectDiaNasc.value);
-    console.log("Mês escolhido: ", selectMesNasc.value);
-    console.log("Ano escolhido: ", selectAnoNasc.value);
+    return new Promise((resolve, reject) =>{
+        if(nomeUsuario.value.length <= 3){
+            reject(`Nome deve ter no mínimo três caracteres`);
+
+        }else if((Number(selectDiaNasc.value) > diaAtual && Number(selectMesNasc.value) >= mesAtual) && (Number(selectAnoNasc.value) >= anoAtual)){
+            reject(`Data de Nascimento inválido`);
+
+        }else if((Number(selectDiaNasc.value) < diaAtual && Number(selectMesNasc.value) < mesAtual) && (Number(selectAnoNasc.value) < anoAtual)){
+            let resultadoAno = anoAtual - Number(selectAnoNasc.value);
+            let resultadoMes = mesAtual - Number(selectMesNasc.value);
+            let resultadoDia = diaAtual - Number(selectDiaNasc.value);
+            resolve({dia: resultadoDia, mes: resultadoMes, ano: resultadoAno});
+
+        }else if((Number(selectDiaNasc.value) == diaAtual && Number(selectMesNasc.value) < mesAtual) && (Number(selectAnoNasc.value) < anoAtual)){
+            let resultadoAno = anoAtual - Number(selectAnoNasc.value);
+            let resultadoMes = mesAtual - Number(selectMesNasc.value);
+            let resultadoDia = diaAtual - Number(selectDiaNasc.value);
+            resolve({dia: resultadoDia, mes: resultadoMes, ano: resultadoAno});
+
+        }
+    }).then((usuario) =>{
+        respostaSistema.innerHTML = `<strong>${nomeUsuario.value}</strong> tem ${usuario.ano} anos, ${usuario.mes} meses e ${usuario.dia} dias de idade`;
+    }).catch((erro) =>{
+        respostaSistema.innerHTML = `<span style="color: red;">${erro}</span>`;
+    })
 })
-
-console.log(selectDiaNasc)
-let opcoesDias = [];
-for(let c = 1; c <= 12; c++){
-    const option = window.document.createElement("option");
-    option.value = c
-    option.innerText = c;
-    opcoesDias[c] = option;
-}
-
-console.log(opcoesDias[1].innerHTML)
