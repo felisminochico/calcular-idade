@@ -6,9 +6,11 @@ const botaoCalcular = window.document.querySelector("section button");
 const anoAtualRodape = window.document.getElementById("ano-atual");
 const respostaSistema = window.document.querySelector("#resultado-usuario span");
 let diaAtual = Number(new Date().toLocaleString("pt-ao", {day: "numeric"}));
-let mesAtual = Number(new Date().toLocaleString("pt-ao", {month: "numeric"}));
+let mesAtual = 11//Number(new Date().toLocaleString("pt-ao", {month: "numeric"}));
 let anoAtual = Number(new Date().toLocaleString("pt-ao", {year: "numeric"}));
+const fev = anoAtual % 4 == 0 ? 29 : 28;
 const vetorMeses = [undefined, "Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho", "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"];
+const vetorDiasTotais = [undefined, 31, fev, 31, 30, 31, 30, 31, 30, 30, 31, 30, 31];
 
 //Configuração do ano atual do Rodapé
 anoAtualRodape.innerHTML = anoAtual;
@@ -17,14 +19,14 @@ anoAtualRodape.innerHTML = anoAtual;
 selectDiaNasc.innerHTML  = "";
 const verificacaoGeral = function(dia, mes, ano){
     selectDiaNasc.innerHTML = "";
-    if(((mes === 1 || mes === 3) || (mes === 5 || mes === 7)) || ((mes === 8 || mes === 10) || (mes === 12))){
+    if(((mes === 1 || mes === 3) || (mes === 5 || mes === 7)) || ((mes === 10 || mes === 12))){
         for(let c = 1; c <= 31; c++){
             const option = window.document.createElement("option");
             option.value = c;
             option.innerText = c;
             selectDiaNasc.appendChild(option);
         }
-    }else if((mes === 4 || mes === 6) || (mes === 9 || mes === 11)){
+    }else if(((mes === 4 || mes === 6) || (mes === 8 || mes === 9)) || ((mes == 11))){
         for(let c = 1; c <= 30; c++){
             const option = window.document.createElement("option");
             option.innerText = c;
@@ -77,25 +79,57 @@ selectAnoNasc.addEventListener("change", function(){
 })
 
 //Configuração de validação das caixas de entrada de dados do usuário
-botaoCalcular.addEventListener("click", function(){
+botaoCalcular.addEventListener("click", async function(){
+    respostaSistema.innerHTML = `Resolvendo...`;
     return new Promise((resolve, reject) =>{
         if(nomeUsuario.value.length <= 3){
-            reject(`Nome deve ter no mínimo três caracteres`);
+            reject(`Preecha o Campo Nome`);
 
         }else if((Number(selectDiaNasc.value) > diaAtual && Number(selectMesNasc.value) >= mesAtual) && (Number(selectAnoNasc.value) >= anoAtual)){
             reject(`Data de Nascimento inválido`);
 
-        }else if((Number(selectDiaNasc.value) < diaAtual && Number(selectMesNasc.value) < mesAtual) && (Number(selectAnoNasc.value) < anoAtual)){
+        }else if((Number(selectDiaNasc.value) <= diaAtual && Number(selectMesNasc.value) <= mesAtual) && (Number(selectAnoNasc.value) <= anoAtual)){
             let resultadoAno = anoAtual - Number(selectAnoNasc.value);
             let resultadoMes = mesAtual - Number(selectMesNasc.value);
             let resultadoDia = diaAtual - Number(selectDiaNasc.value);
             resolve({dia: resultadoDia, mes: resultadoMes, ano: resultadoAno});
 
-        }else if((Number(selectDiaNasc.value) == diaAtual && Number(selectMesNasc.value) < mesAtual) && (Number(selectAnoNasc.value) < anoAtual)){
-            let resultadoAno = anoAtual - Number(selectAnoNasc.value);
-            let resultadoMes = mesAtual - Number(selectMesNasc.value);
-            let resultadoDia = diaAtual - Number(selectDiaNasc.value);
+         }else if((Number(selectDiaNasc.value) > diaAtual && Number(selectMesNasc.value) >= mesAtual) && (Number(selectAnoNasc.value) < anoAtual)){
+            let resultadoAno = (anoAtual - Number(selectAnoNasc.value)) - 1
+            let resultadoMes =  (12 - (Number(selectMesNasc.value) - mesAtual)) - 1
+            let resultadoDia;
+            if(Number(selectDiaNasc.value) > Number(vetorDiasTotais[mesAtual - 1])){
+                resultadoDia = diaAtual;
+            }else if(Number(selectDiaNasc.value) <= Number(vetorDiasTotais[mesAtual - 1])){
+                resultadoDia = (Number(vetorDiasTotais[mesAtual - 1]) - Number(selectDiaNasc.value)) + diaAtual;
+            }
             resolve({dia: resultadoDia, mes: resultadoMes, ano: resultadoAno});
+
+         }else if((Number(selectDiaNasc.value) > diaAtual && Number(selectMesNasc.value) < mesAtual) && (Number(selectAnoNasc.value) <= anoAtual)){
+            let resultadoAno = anoAtual - Number(selectAnoNasc.value);
+            let resultadoMes = (mesAtual - Number(selectMesNasc.value)) - 1;
+            let resultadoDia;
+            if(Number(selectDiaNasc.value) > Number(vetorDiasTotais[mesAtual - 1])){
+                resultadoDia = diaAtual;
+            }else if(Number(selectDiaNasc.value) <= Number(vetorDiasTotais[mesAtual - 1])){
+                resultadoDia = (Number(vetorDiasTotais[mesAtual - 1]) - Number(selectDiaNasc.value)) + diaAtual;
+            }
+            resolve({dia: resultadoDia, mes: resultadoMes, ano: resultadoAno});
+
+        //}else if((Number(selectDiaNasc.value) > diaAtual && Number(selectMesNasc.value) > mesAtual) && (Number(selectAnoNasc.value) < anoAtual)){
+        //     let resultadoAno = (anoAtual - Number(selectAnoNasc.value)) - 1;
+        //     let resultadoMes = ()
+        //     let resultadoDia = "igual";
+        //     resolve({dia: resultadoDia, mes: resultadoMes, ano: resultadoAno});
+
+        // }else if((Number(selectDiaNasc.value) == diaAtual && Number(selectMesNasc.value) == mesAtual) && (Number(selectAnoNasc.value) == anoAtual)){
+        //     resolve({dia: "igual", mes: "igual", ano: "igual"});
+
+        // }else if((Number(selectDiaNasc.value) < diaAtual && Number(selectMesNasc.value) == mesAtual) && (Number(selectAnoNasc.value) == anoAtual)){
+        //     let resultadoDia = diaAtual - Number(selectDiaNasc.value);
+        //     resolve({dia: resultadoDia, mes: "igual", ano: "igual"});
+
+        // }else if((Number(selectDiaNasc.value) < diaAtual && Number(selectMesNasc.value) <= mesAtual)){
 
         }
     }).then((usuario) =>{
