@@ -94,6 +94,11 @@ main > #dados-usuario > button{
     padding: 18px 8px;
 }
 
+main > #resultado-usuario{
+    display: grid;
+    row-gap: 16px;
+}
+
 main > #resultado-usuario > p{
     line-height: 1.5em;
 }
