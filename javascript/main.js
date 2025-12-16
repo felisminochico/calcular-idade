@@ -79,19 +79,32 @@ selectAnoNasc.addEventListener("change", function(){
     verificacaoGeral(Number(selectDiaNasc.value), Number(selectMesNasc.value), Number(selectAnoNasc.value));
 })
 
+function mostrarRespostaSistema(res){
+    let c = 0;
+    const intervalo = setInterval(function(){
+        respostaSistema.innerHTML += res[c];
+        c++;
+
+        if(c == res.length){
+            clearInterval(intervalo);
+            botaoCalcular.disabled = false;
+        }
+    }, 30)
+}
+
 //Configuração de validação das caixas de entrada de dados do usuário
 botaoCalcular.addEventListener("click", async function(){
     respostaSistema.innerHTML = `Resolvendo...`;
     return new Promise((resolve, reject) =>{
         if(nomeUsuario.value.length == 0){
             const vetorRespostas = ["Desculpe, não posso continuar sem digitares algo para o Nome. Por favor, digite alguma coisa.", "Sem um Nome digitado, fica difícil continuarmos. Tente digitar o que quiseres.", "Acho que você se esqueceu de digitar alguma coisa para o Nome, verifique pra prosseguirmos.", "Falta apenas tu digitares qualquer Nome pra darmos o próximo passo, vamos lá!", "Eu preciso que digites um Nome para que tudo possa correr como planejado, faça isso por mim, por favor!"];
-            let resposta = vetorRespostas[Number(Math.floor(Math.random() * vetorRespostas.length))];
+            let resposta = `\u{274C} ` + vetorRespostas[Number(Math.floor(Math.random() * vetorRespostas.length))];
             nomeUsuario.focus()
             reject(resposta);
 
         }else if(((Number(selectDiaNasc.value) > diaAtual && Number(selectMesNasc.value) >= mesAtual) && (Number(selectAnoNasc.value) >= anoAtual)) || ((Number(selectDiaNasc.value) <= diaAtual && Number(selectMesNasc.value) > mesAtual) && (Number(selectAnoNasc.value) >= anoAtual))){
-            const vetorRespostas = ["Impossível prosseguir, essa data é inválida. Por favor, verifique de novo os dados.", "Essa data não é pra alguém vivo, ainda não posso calcular o tempo que não existe.", "Peço que me dês uma data válida, porque essa não é válida pra o que existe ou existiu.", "Você deve fornecer uma data válida, pra que eu possa dar uma ótima continuidade no resultado.", "Acho que você se enganou em alguma parte, porque essa data é inválida.", "Por favor, tente novamente e digite uma data de nascimento válida."];
-            let resposta = vetorRespostas[Number(Math.floor(Math.random() * vetorRespostas.length))];
+            const vetorRespostas = ["Impossíve  l prosseguir, essa data é inválida. Por favor, verifique de novo os dados.", "Essa data não é pra alguém vivo, ainda não posso calcular o tempo que não existe.", "Peço que me dês uma data válida, porque essa não é válida pra o que existe ou existiu.", "Você deve fornecer uma data válida, pra que eu possa dar uma ótima continuidade no resultado.", "Acho que você se enganou em alguma parte, porque essa data é inválida.", "Por favor, tente novamente e digite uma data de nascimento válida."];
+            let resposta = `\u{274C} ` + vetorRespostas[Number(Math.floor(Math.random() * vetorRespostas.length))];
             reject(resposta);
 
         }else if((Number(selectDiaNasc.value) <= diaAtual && Number(selectMesNasc.value) <= mesAtual) && (Number(selectAnoNasc.value) <= anoAtual)){
@@ -133,20 +146,51 @@ botaoCalcular.addEventListener("click", async function(){
             resolve({dia: resultadoDia, mes: resultadoMes, ano: resultadoAno});
         }
     }).then((usuario) =>{
-        respostaUsuario.innerHTML = `<strong>${(nomeUsuario.value).trim()},</strong> ${Number(selectDiaNasc.value)}/${Number(selectMesNasc.value)}/${Number(selectAnoNasc.value)}`;
-        respostaSistema.innerHTML = `<strong>${nomeUsuario.value}</strong> tem ${usuario.ano} anos, ${usuario.mes} meses e ${usuario.dia} dias de idade`;
-    }).catch((erro) =>{
-        let c = 0;
         botaoCalcular.disabled = true;
+        respostaUsuario.innerHTML = ` <strong>${(nomeUsuario.value).trim()},</strong> ${Number(selectDiaNasc.value)}/${Number(selectMesNasc.value)}/${Number(selectAnoNasc.value)} \u{2705}`;
         respostaSistema.innerHTML = "";
-        const intervalo = setInterval(function(){
-            respostaSistema.innerHTML += String(erro)[c];
-            c++;
+        if((Number(selectDiaNasc.value) == diaAtual && Number(selectMesNasc.value) == mesAtual) && (Number(selectAnoNasc.value) < anoAtual)){
+            const vetorRespostas = ["Hoje é um dia especial e de grande festa, porque alguém completou mais uma jornada na vida", "Devemos comemorar com tanta alegria, porque hoje alguém está brilhando", "Hoje há uma estrela na terra que está iluminando o mundo de alegria", "Muitas chuvas de alegria estão caindo hoje na terra, devido à alguem muito especial"];
 
-            if(c == erro.length){
-                clearInterval(intervalo);
-                botaoCalcular.disabled = false;
+            let resposta = `\u{2705} ${nomeUsuario.value} tem ${usuario.ano} ` + (usuario.ano <= 1 ? "ano" : "anos") + ` de idade. ${vetorRespostas[Number(Math.floor(Math.random() * vetorRespostas.length))]}. Feliz aniversário, ${(nomeUsuario.value).trim()} \u{1F973} \u{1F382}`;
+
+            mostrarRespostaSistema(resposta);
+
+        }else if((Number(selectDiaNasc.value) == diaAtual && Number(selectMesNasc.value) == mesAtual) && (Number(selectAnoNasc.value) == anoAtual)){
+            const vetorRespostas = ["Uma nova pessoa acabou de chegar ao Mundo, hoje é um dia muito especial", "Uma nova estrela nasceu na terra pra mudar o futuro da humanidade", "Devemos receber com honra e alegria, porque hoje temos uma estrela brilhando na terra", "Um novo motivo de felicidade surgiu hoje e trouxe-nos muita alegria"];
+
+            let resposta = `\u{2705}` + vetorRespostas[Number(Math.floor(Math.random() * vetorRespostas.length))] + `. Seja muito bem-vindo ao nosso mundo, ${(nomeUsuario.value).trim()}. \u{2764} \u{1F4E2}`;
+
+            mostrarRespostaSistema(resposta);
+
+        }else if((Number(selectDiaNasc.value) < diaAtual && Number(selectMesNasc.value) <= mesAtual)){
+            if(Number(usuario.ano) < 1){
+                if(Number(usuario.mes) < 1){
+                    let resposta = `\u{2705} ${nomeUsuario.value} tem apenas ${usuario.dia} ` + (Number(usuario.dia) <= 1 ? "dia" : "dias") + ` de idade. \u{1F60E}`;
+                    mostrarRespostaSistema(resposta);
+
+                }else{
+                    let resposta = `\u{2705} ${nomeUsuario.value} tem ${usuario.mes} ` + (Number(usuario.mes) <= 1 ? "mês" : "meses") + ` e ${usuario.dia} dias de idade. \u{1F60E}`;
+                    mostrarRespostaSistema(resposta);
+
+                }
+            }else{
+                if(Number(usuario.mes) < 1){
+                    let resposta = `\u{2705} ${nomeUsuario.value} tem ${usuario.ano} ` + (Number(usuario.ano) <= 1 ? "ano" : "anos") + ` e ${Number(usuario.dia)} ` + (Number(usuario.dia) <= 1 ? "dia" : "dias") + ` de idade. \u{1F60E}`;
+
+                    mostrarRespostaSistema(resposta);
+                }else{
+                    let resposta = `\u{2705} ${nomeUsuario.value} tem ${usuario.ano} ` + (Number(usuario.ano) <= 1 ? "ano" : "anos") + `, ${usuario.mes} ` + (Number(usuario.mes) <= 1 ? "mês" : "meses") + ` e ${Number(usuario.dia)} ` + (Number(usuario.dia) <= 1 ? "dia" : "dias") + ` de idade. \u{1F60E}`;
+
+                    mostrarRespostaSistema(resposta);   
+                }
             }
-        }, 35);
+
+        }
+    }).catch((erro) =>{
+        respostaSistema.innerHTML = "";
+        respostaUsuario.innerHTML = "Sem dados digitados de momento \u{26A0}.";
+        botaoCalcular.disabled = true;
+        mostrarRespostaSistema(erro);
     })
-})
+});
