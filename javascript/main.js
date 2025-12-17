@@ -1,3 +1,4 @@
+//Variáveis Globais
 const nomeUsuario = window.document.getElementById("nome");
 const selectDiaNasc = window.document.getElementById("dia-nasc");
 const selectMesNasc = window.document.getElementById("mes-nasc");
@@ -79,6 +80,7 @@ selectAnoNasc.addEventListener("change", function(){
     verificacaoGeral(Number(selectDiaNasc.value), Number(selectMesNasc.value), Number(selectAnoNasc.value));
 })
 
+//Função para mostrar a mensagem do Sistema
 function mostrarRespostaSistema(res){
     let c = 0;
     const intervalo = setInterval(function(){
@@ -103,7 +105,7 @@ botaoCalcular.addEventListener("click", async function(){
             reject(resposta);
 
         }else if(((Number(selectDiaNasc.value) > diaAtual && Number(selectMesNasc.value) >= mesAtual) && (Number(selectAnoNasc.value) >= anoAtual)) || ((Number(selectDiaNasc.value) <= diaAtual && Number(selectMesNasc.value) > mesAtual) && (Number(selectAnoNasc.value) >= anoAtual))){
-            const vetorRespostas = ["Impossíve  l prosseguir, essa data é inválida. Por favor, verifique de novo os dados.", "Essa data não é pra alguém vivo, ainda não posso calcular o tempo que não existe.", "Peço que me dês uma data válida, porque essa não é válida pra o que existe ou existiu.", "Você deve fornecer uma data válida, pra que eu possa dar uma ótima continuidade no resultado.", "Acho que você se enganou em alguma parte, porque essa data é inválida.", "Por favor, tente novamente e digite uma data de nascimento válida."];
+            const vetorRespostas = ["Impossível prosseguir, essa data é inválida. Por favor, verifique de novo os dados.", "Essa data não é pra alguém vivo, ainda não posso calcular o tempo que não existe.", "Peço que me dês uma data válida, porque essa não é válida pra o que existe ou existiu.", "Você deve fornecer uma data válida, pra que eu possa dar uma ótima continuidade no resultado.", "Acho que você se enganou em alguma parte, porque essa data é inválida.", "Por favor, tente novamente e digite uma data de nascimento válida."];
             let resposta = `\u{274C} ` + vetorRespostas[Number(Math.floor(Math.random() * vetorRespostas.length))];
             reject(resposta);
 
@@ -111,7 +113,14 @@ botaoCalcular.addEventListener("click", async function(){
             let resultadoAno = anoAtual - Number(selectAnoNasc.value);
             let resultadoMes = mesAtual - Number(selectMesNasc.value);
             let resultadoDia = diaAtual - Number(selectDiaNasc.value);
-            resolve({dia: resultadoDia, mes: resultadoMes, ano: resultadoAno});
+            let sem = 0;
+            for(let c = 1; c <= resultadoDia; c++){
+                if(c % 7 == 0){
+                    sem++;
+                }
+            }
+            let diasRestSem = resultadoDia - (sem * 7);
+            resolve({dia: resultadoDia, mes: resultadoMes, ano: resultadoAno, semana: sem, diasSem: diasRestSem});
 
          }else if((Number(selectDiaNasc.value) > diaAtual && Number(selectMesNasc.value) >= mesAtual) && (Number(selectAnoNasc.value) < anoAtual)){
             let resultadoAno = (anoAtual - Number(selectAnoNasc.value)) - 1
@@ -126,7 +135,15 @@ botaoCalcular.addEventListener("click", async function(){
                     resultadoDia = (Number(vetorDiasTotais[mesAtual - 1]) - Number(selectDiaNasc.value)) + diaAtual;
                 }
             }
-            resolve({dia: resultadoDia, mes: resultadoMes, ano: resultadoAno});
+            let sem = 0;
+            for(let c = 1; c <= resultadoDia; c++){
+                if(c % 7 == 0){
+                    sem++;
+                }
+            }
+            let diasRestSem = resultadoDia - (sem * 7);
+            resolve({dia: resultadoDia, mes: resultadoMes, ano: resultadoAno, semana: sem, diasSem: diasRestSem});
+            // resolve({dia: resultadoDia, mes: resultadoMes, ano: resultadoAno});
 
          }else if((Number(selectDiaNasc.value) > diaAtual && Number(selectMesNasc.value) < mesAtual) && (Number(selectAnoNasc.value) <= anoAtual)){
             let resultadoAno = anoAtual - Number(selectAnoNasc.value);
@@ -137,17 +154,33 @@ botaoCalcular.addEventListener("click", async function(){
             }else if(Number(selectDiaNasc.value) <= Number(vetorDiasTotais[mesAtual - 1])){
                 resultadoDia = (Number(vetorDiasTotais[mesAtual - 1]) - Number(selectDiaNasc.value)) + diaAtual;
             }
-            resolve({dia: resultadoDia, mes: resultadoMes, ano: resultadoAno});
+            let sem = 0;
+            for(let c = 1; c <= resultadoDia; c++){
+                if(c % 7 == 0){
+                    sem++;
+                }
+            }
+            let diasRestSem = resultadoDia - (sem * 7);
+            resolve({dia: resultadoDia, mes: resultadoMes, ano: resultadoAno, semana: sem, diasSem: diasRestSem});
+            // resolve({dia: resultadoDia, mes: resultadoMes, ano: resultadoAno});
 
         }else if((Number(selectDiaNasc.value) < diaAtual && Number(selectMesNasc.value) > mesAtual) && (Number(selectAnoNasc.value) < anoAtual)){
             let resultadoAno = (anoAtual - Number(selectAnoNasc.value)) - 1;
             let resultadoMes = 12 - (Number(selectMesNasc.value) - mesAtual);
             let resultadoDia = diaAtual - Number(selectDiaNasc.value);
-            resolve({dia: resultadoDia, mes: resultadoMes, ano: resultadoAno});
+            let sem = 0;
+            for(let c = 1; c <= resultadoDia; c++){
+                if(c % 7 == 0){
+                    sem++;
+                }
+            }
+            let diasRestSem = resultadoDia - (sem * 7);
+            resolve({dia: resultadoDia, mes: resultadoMes, ano: resultadoAno, semana: sem, diasSem: diasRestSem});
+            // resolve({dia: resultadoDia, mes: resultadoMes, ano: resultadoAno});
         }
     }).then((usuario) =>{
         botaoCalcular.disabled = true;
-        respostaUsuario.innerHTML = ` <strong>${(nomeUsuario.value).trim()},</strong> ${Number(selectDiaNasc.value)}/${Number(selectMesNasc.value)}/${Number(selectAnoNasc.value)} \u{2705}`;
+        respostaUsuario.innerHTML = ` <strong>${(nomeUsuario.value).trim()},</strong> ${String(selectDiaNasc.value).padStart(2, "0")}/${String(selectMesNasc.value).padStart(2, "0")}/${Number(selectAnoNasc.value)} \u{2705}`;
         respostaSistema.innerHTML = "";
         if((Number(selectDiaNasc.value) == diaAtual && Number(selectMesNasc.value) == mesAtual) && (Number(selectAnoNasc.value) < anoAtual)){
             const vetorRespostas = ["Hoje é um dia especial e de grande festa, porque alguém completou mais uma jornada na vida", "Devemos comemorar com tanta alegria, porque hoje alguém está brilhando", "Hoje há uma estrela na terra que está iluminando o mundo de alegria", "Muitas chuvas de alegria estão caindo hoje na terra, devido à alguem muito especial"];
@@ -163,33 +196,78 @@ botaoCalcular.addEventListener("click", async function(){
 
             mostrarRespostaSistema(resposta);
 
-        }else if((Number(selectDiaNasc.value) < diaAtual && Number(selectMesNasc.value) <= mesAtual)){
+        }else if(((Number(selectDiaNasc.value) < diaAtual || Number(selectDiaNasc.value) > diaAtual) && (Number(selectMesNasc.value) <= mesAtual || Number(selectMesNasc.value) > mesAtual))){
             if(Number(usuario.ano) < 1){
                 if(Number(usuario.mes) < 1){
-                    let resposta = `\u{2705} ${nomeUsuario.value} tem apenas ${usuario.dia} ` + (Number(usuario.dia) <= 1 ? "dia" : "dias") + ` de idade. \u{1F60E}`;
-                    mostrarRespostaSistema(resposta);
-
+                    if(Number(usuario.semana) < 1){
+                        let resposta = `\u{2705} ${nomeUsuario.value} está com apenas ${usuario.dia} ` + (Number(usuario.dia) <= 1 ? "dia" : "dias") + ` de idade. \u{1F60E}`;
+                        mostrarRespostaSistema(resposta);
+                    }else{
+                        if(Number(usuario.diasSem) < 1){
+                            let resposta = `\u{2705} ${nomeUsuario.value} está com apenas ${usuario.semana} ` + (Number(usuario.semana) <= 1 ? "semana" : "semanas") + ` de idade. \u{1F60E}`;
+                            mostrarRespostaSistema(resposta);
+                        }else{
+                            let resposta = `\u{2705} ${nomeUsuario.value} está com apenas ${usuario.semana} ` + (Number(usuario.semana) <= 1 ? "semana" : "semanas") + ` e ${usuario.diasSem} ` + (Number(usuario.diasSem) <= 1 ? "dia" : "dias") + ` de idade. \u{1F60E}`;
+                            mostrarRespostaSistema(resposta);
+                        }
+                    }
                 }else{
-                    let resposta = `\u{2705} ${nomeUsuario.value} tem ${usuario.mes} ` + (Number(usuario.mes) <= 1 ? "mês" : "meses") + ` e ${usuario.dia} dias de idade. \u{1F60E}`;
-                    mostrarRespostaSistema(resposta);
-
+                    if(Number(usuario.semana) < 1){
+                        let resposta = `\u{2705} ${nomeUsuario.value} está com ${usuario.mes} ` + (Number(usuario.mes) <= 1 ? "mês" : "meses") + ` e ${usuario.dia} ` + (Number(usuario.dia) <= 1 ? "dia" : "dias") + ` de idade. \u{1F60E}`;
+                        mostrarRespostaSistema(resposta);
+                    }else{
+                        if(Number(usuario.diasSem) < 1){
+                            let resposta = `\u{2705} ${nomeUsuario.value} está com ${usuario.mes} ` + (Number(usuario.mes) <= 1 ? "mês" : "meses") + ` e ${usuario.semana} ` + (Number(usuario.semana) <= 1 ? "semana" : "semanas") + ` de idade. \u{1F60E}`;
+                            mostrarRespostaSistema(resposta);
+                        }else{
+                            let resposta = `\u{2705} ${nomeUsuario.value} está com ${usuario.mes} ` + (Number(usuario.mes) <= 1 ? "mês" : "meses") + `, ${usuario.semana} ` + (Number(usuario.semana) <= 1 ? "semana" : "semanas") + ` e ${usuario.diasSem} ` + (Number(usuario.diasSem) <= 1 ? "dia" : "dias") + ` de idade. \u{1F60E}`;
+                            mostrarRespostaSistema(resposta);
+                        }
+                    }
                 }
             }else{
                 if(Number(usuario.mes) < 1){
-                    let resposta = `\u{2705} ${nomeUsuario.value} tem ${usuario.ano} ` + (Number(usuario.ano) <= 1 ? "ano" : "anos") + ` e ${Number(usuario.dia)} ` + (Number(usuario.dia) <= 1 ? "dia" : "dias") + ` de idade. \u{1F60E}`;
-
-                    mostrarRespostaSistema(resposta);
+                    if(Number(usuario.semana) < 1){
+                        let resposta = `\u{2705} ${nomeUsuario.value} está com ${usuario.ano} ` + (Number(usuario.ano) <= 1 ? "ano" : "anos") + ` e ${usuario.dia} ` + (Number(usuario.dia) <= 1 ? "dia" : "dias") + ` de idade. \u{1F60E}`;
+                        mostrarRespostaSistema(resposta);
+                    }else{
+                        if(Number(usuario.diasSem) < 1){
+                            let resposta = `\u{2705} ${nomeUsuario.value} está com ${usuario.ano} ` + (Number(usuario.ano) <= 1 ? "ano" : "anos") + ` e ${usuario.semana} ` + (Number(usuario.semana) <= 1 ? "semana" : "semanas") + ` de idade. \u{1F60E}`;
+                            mostrarRespostaSistema(resposta);
+                        }else{
+                            let resposta = `\u{2705} ${nomeUsuario.value} está com ${usuario.ano} ` + (Number(usuario.ano) <= 1 ? "ano" : "anos") + `, ${usuario.semana} ` + (Number(usuario.semana) <= 1 ? "semana" : "semanas") + ` e ${usuario.diasSem} ` + (Number(usuario.diasSem) <= 1 ? "dia" : "dias") + ` de idade. \u{1F60E}`;
+                            mostrarRespostaSistema(resposta);
+                        }
+                    }
                 }else{
-                    let resposta = `\u{2705} ${nomeUsuario.value} tem ${usuario.ano} ` + (Number(usuario.ano) <= 1 ? "ano" : "anos") + `, ${usuario.mes} ` + (Number(usuario.mes) <= 1 ? "mês" : "meses") + ` e ${Number(usuario.dia)} ` + (Number(usuario.dia) <= 1 ? "dia" : "dias") + ` de idade. \u{1F60E}`;
+                    if(Number(usuario.semana) < 1){
+                        let resposta = `\u{2705} ${nomeUsuario.value} está com ${usuario.ano} ` + (Number(usuario.ano) <= 1 ? "ano" : "anos") + `, ${usuario.mes} ` + (Number(usuario.mes) <= 1 ? "mês" : "meses") + ` e ${Number(usuario.dia)} ` + (Number(usuario.dia) <= 1 ? "dia" : "dias") + ` de idade. \u{1F60E}`;
 
-                    mostrarRespostaSistema(resposta);   
+                        mostrarRespostaSistema(resposta);
+                    }else{
+                        if(Number(usuario.diasSem) < 1){
+                            let resposta = `\u{2705} ${nomeUsuario.value} está com ${usuario.ano} ` + (Number(usuario.ano) <= 1 ? "ano" : "anos") + `, ${usuario.mes} ` + (Number(usuario.mes) <= 1 ? "mês" : "meses") + ` e ${Number(usuario.semana)} ` + (Number(usuario.semana) <= 1 ? "semana" : "semanas") + ` de idade. \u{1F60E}`;
+                            mostrarRespostaSistema(resposta);
+
+                        }else{
+                            let resposta = `\u{2705} ${nomeUsuario.value} está com ${usuario.ano} ` + (Number(usuario.ano) <= 1 ? "ano" : "anos") + `, ${usuario.mes} ` + (Number(usuario.mes) <= 1 ? "mês" : "meses") + `, ${Number(usuario.semana)} ` + (Number(usuario.semana) <= 1 ? "semana" : "semanas") + ` e ${usuario.diasSem} ` + (Number(usuario.diasSem) <= 1 ? "dia" : "dias") + ` de idade. \u{1F60E}`;
+                            mostrarRespostaSistema(resposta);
+                        }
+                    }
                 }
             }
-
+        }else if((Number(selectDiaNasc.value) == diaAtual) && (Number(selectMesNasc.value) < mesAtual || Number(selectMesNasc.value) > mesAtual)){
+            if(Number(usuario.ano) < 1){
+                let resposta = `\u{2705} ${nomeUsuario.value} está com apenas ${usuario.mes} ` + (Number(usuario.mes) <= 1 ? "mês" : "meses") + ` de idade. \u{1F60E}`;
+                mostrarRespostaSistema(resposta);
+            }else{
+                let resposta = `\u{2705} ${nomeUsuario.value} está com ${usuario.ano} ` + (Number(usuario.ano) <= 1 ? "ano" : "anos") + ` e ${usuario.mes} ` + (Number(usuario.mes) <= 1 ? "mês" : "meses") + ` de idade. \u{1F60E}`;
+                mostrarRespostaSistema(resposta);
+            }
         }
     }).catch((erro) =>{
         respostaSistema.innerHTML = "";
-        respostaUsuario.innerHTML = "Sem dados digitados de momento \u{26A0}.";
+        respostaUsuario.innerHTML = "Sem dados digitados de momento. \u{26A0}";
         botaoCalcular.disabled = true;
         mostrarRespostaSistema(erro);
     })
